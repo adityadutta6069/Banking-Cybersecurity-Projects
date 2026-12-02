@@ -1,0 +1,5 @@
+as_of,priority,control,employee_id,review_owner,permission,evidence_grants,next_check
+2026-11-30,High,Conflicting payment duties,U104,Payments lead,create_payment + approve_payment,G06 | G07,Have the owner review both duties and record which one is needed.
+2026-11-30,High,Departed employee,U105,Treasury lead,view_payments,G08,Verify the departure and request removal of this grant.
+2026-11-30,High,Orphan grant,U999,Identity operations,view_payments,G09,Reconcile the account with HR or a named service-account owner.
+2026-11-30,Medium,Outside team policy,U103,Audit lead,approve_payment,G05,Ask the manager for a valid exception or request removal.

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Banking security review</title>
+<style>
+:root { color-scheme: light; --ink:#152b3c; --muted:#465d6a; --line:#cbd6d9; --teal:#006861; --paper:#fff; --page:#f1f5f4; }
+* { box-sizing:border-box; }
+body { margin:0; font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; color:var(--ink); background:var(--page); }
+.wrap { width:min(1260px,94%); margin:0 auto; }
+header { color:white; background:#142f3d; border-top:6px solid #52c3ad; padding:32px 0 29px; }
+h1 { margin:0; font-size:clamp(30px,4vw,47px); line-height:1.12; letter-spacing:-.035em; }
+header p { margin:10px 0 0; color:#d7e5e6; }
+main { padding:24px 0 35px; }
+.metrics { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:20px; }
+.metric { background:var(--paper); border:1px solid var(--line); border-radius:6px; padding:14px 18px; }
+.metric b { display:block; color:var(--teal); font-size:29px; font-variant-numeric:tabular-nums; line-height:1.12; }
+.metric span { display:block; margin-top:5px; color:var(--muted); }
+.tools { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 16px; margin-bottom:16px; }
+nav { display:flex; gap:18px; }
+a { color:#005c59; text-underline-offset:3px; font-weight:600; }
+a:focus-visible,select:focus-visible { outline:3px solid #006861; outline-offset:3px; }
+label { font-weight:600; }
+select { margin-left:5px; color:var(--ink); background:white; border:1px solid #799098; border-radius:4px; padding:5px; font:inherit; }
+section { background:white; border:1px solid var(--line); border-radius:7px; margin-bottom:22px; overflow:hidden; }
+.section-head { display:flex; gap:12px; justify-content:space-between; align-items:center; padding:18px 19px 16px; }
+h2 { font-size:23px; line-height:1.2; margin:0; letter-spacing:-.02em; }
+.section-head p { margin:5px 0 0; color:var(--muted); font-size:14px; }
+.section-head a { white-space:nowrap; }
+.scroller { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; font-size:14px; }
+th,td { text-align:left; vertical-align:top; padding:12px 13px; border-top:1px solid var(--line); }
+th { font-size:13px; background:#e6efed; }
+th:first-child,td:first-child { padding-left:19px; }
+td strong { display:block; font-weight:600; }
+td small { display:block; color:var(--muted); font-size:12px; margin-top:3px; }
+td { overflow-wrap:anywhere; }
+th:nth-child(1) { width:8%; } th:nth-child(2) { width:24%; } th:nth-child(3) { width:20%; } th:nth-child(4) { width:22%; }
+.priority { display:inline-block; border:1px solid; padding:1px 6px; border-radius:4px; font-weight:650; font-size:12px; }
+.high { color:#8b3223; border-color:#dfbeb5; background:#fcf0ec; }
+.medium { color:#715014; border-color:#decfa5; background:#fcf6df; }
+.caption { margin:0; padding:10px 19px; font-size:13px; color:var(--muted); border-top:1px solid var(--line); }
+[hidden] { display:none !important; }
+@media (max-width:750px) { .metrics { grid-template-columns:repeat(2,1fr); } .section-head { align-items:flex-start; } table { min-width:710px; } .wrap { width:94%; } }
+@media print { body { background:white; } .wrap { width:100%; } header { color:var(--ink); background:white; padding:10px 0; } header p { color:var(--muted); } .tools,.section-head a { display:none; } table { min-width:0; } tr { break-inside:avoid; } .scroller { overflow:visible; } }
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Banking security review</h1><p>Fictional training data &nbsp;·&nbsp; Access snapshot 2026-11-30</p></div></header>
+<main class="wrap">
+<div class="metrics">
+  <div class="metric"><b>20</b><span>Unique sign-ins</span></div>
+  <div class="metric"><b>3</b><span>Login alerts</span></div>
+  <div class="metric"><b>4</b><span>Access findings</span></div>
+  <div class="metric"><b>4</b><span>High-priority items</span></div>
+</div>
+<div class="tools">
+  <nav aria-label="Report sections"><a href="#logins">Login alerts</a><a href="#access">Access findings</a></nav>
+  <label id="filter-label" hidden>Show priority <select id="priority"><option value="all">All priorities</option><option value="high">High</option><option value="medium">Medium</option></select></label>
+</div>
+<section id="logins" aria-labelledby="login-title">
+  <div class="section-head"><div><h2 id="login-title">Login alert triage</h2><p>4 failures within 10 minutes for one account and application. Times shown in UTC.</p></div><a href="login-alerts.csv" download>Export CSV</a></div>
+  <div class="scroller"><table aria-labelledby="login-title"><thead><tr><th>Priority</th><th>Signal and time</th><th>Account and source</th><th>Log evidence</th><th>Next check</th></tr></thead><tbody><tr data-priority="medium"><td><span class="priority medium">Medium</span></td><td><strong>Repeated sign-in failures</strong><small>2026-11-30T09:06:00Z</small></td><td><strong>U101 / payments</strong><small>192.0.2.20</small></td><td><strong>L001 | L003 | L005 | L007</strong><small>4 failed sign-ins</small></td><td>Check for a mistyped credential or a client using an old password.</td></tr>
+<tr data-priority="high"><td><span class="priority high">High</span></td><td><strong>Successful sign-in after repeated failures</strong><small>2026-11-30T09:07:00Z</small></td><td><strong>U101 / payments</strong><small>192.0.2.20 | 192.0.2.28</small></td><td><strong>L001 | L003 | L005 | L007 | L008 | L009</strong><small>5 failed sign-ins</small></td><td>Check the successful session and MFA record with the account owner.</td></tr>
+<tr data-priority="medium"><td><span class="priority medium">Medium</span></td><td><strong>Repeated sign-in failures</strong><small>2026-11-30T09:18:00Z</small></td><td><strong>U103 / ledger</strong><small>203.0.113.4</small></td><td><strong>L010 | L012 | L014 | L015</strong><small>4 failed sign-ins</small></td><td>Check for a mistyped credential or a client using an old password.</td></tr></tbody></table></div>
+  <p class="caption"><span class="visible-count" aria-live="polite">3 shown</span> &nbsp;·&nbsp; Duplicate records ignored: 1</p>
+</section>
+<section id="access" aria-labelledby="access-title">
+  <div class="section-head"><div><h2 id="access-title">User access review</h2><p>6 employees in the roster. 10 of 12 access grants in effect.</p></div><a href="access-findings.csv" download>Export CSV</a></div>
+  <div class="scroller"><table aria-labelledby="access-title"><thead><tr><th>Priority</th><th>Control and permission</th><th>Employee and owner</th><th>Grant evidence</th><th>Next check</th></tr></thead><tbody><tr data-priority="high"><td><span class="priority high">High</span></td><td><strong>Conflicting payment duties</strong><small>create_payment + approve_payment</small></td><td><strong>U104</strong><small>Owner: Payments lead</small></td><td><strong>G06 | G07</strong></td><td>Have the owner review both duties and record which one is needed.</td></tr>
+<tr data-priority="high"><td><span class="priority high">High</span></td><td><strong>Departed employee</strong><small>view_payments</small></td><td><strong>U105</strong><small>Owner: Treasury lead</small></td><td><strong>G08</strong></td><td>Verify the departure and request removal of this grant.</td></tr>
+<tr data-priority="high"><td><span class="priority high">High</span></td><td><strong>Orphan grant</strong><small>view_payments</small></td><td><strong>U999</strong><small>Owner: Identity operations</small></td><td><strong>G09</strong></td><td>Reconcile the account with HR or a named service-account owner.</td></tr>
+<tr data-priority="medium"><td><span class="priority medium">Medium</span></td><td><strong>Outside team policy</strong><small>approve_payment</small></td><td><strong>U103</strong><small>Owner: Audit lead</small></td><td><strong>G05</strong></td><td>Ask the manager for a valid exception or request removal.</td></tr></tbody></table></div>
+  <p class="caption"><span class="visible-count" aria-live="polite">4 shown</span> &nbsp;·&nbsp; Review decisions belong to the named owners.</p>
+</section>
+</main>
+<script>
+const filter = document.getElementById("priority");
+document.getElementById("filter-label").hidden = false;
+filter.addEventListener("change", function () {
+  document.querySelectorAll("main section").forEach(function (section) {
+    const rows = section.querySelectorAll("tr[data-priority]");
+    let count = 0;
+    rows.forEach(function (entry) {
+      entry.hidden = filter.value !== "all" && entry.dataset.priority !== filter.value;
+      if (!entry.hidden) count += 1;
+    });
+    section.querySelector(".visible-count").textContent = count + " shown";
+  });
+});
+</script>
+</body>
+</html>

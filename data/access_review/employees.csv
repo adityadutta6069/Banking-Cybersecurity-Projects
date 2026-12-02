@@ -1,0 +1,7 @@
+employee_id,team,status,manager
+U101,payments,active,Payments lead
+U102,treasury,active,Treasury lead
+U103,audit,active,Audit lead
+U104,payments,active,Payments lead
+U105,treasury,departed,Treasury lead
+U106,audit,active,Audit lead

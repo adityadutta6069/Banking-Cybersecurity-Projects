@@ -1,0 +1,7 @@
+team,permission
+payments,create_payment
+payments,approve_payment
+payments,view_payments
+treasury,view_payments
+treasury,approve_payment
+audit,read_audit
